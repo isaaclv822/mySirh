@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Mes Demandes
+{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        body {
+            background-image: url('/img/back.jpg');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="shadow-lg p-3 mb-5 bg-body rounded text-center mt-5 mx-auto" style="width: 500px;">
+            <h2>Mes Demandes</h2>
+        </div>
+
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success d-flex align-items-center alert-dismissible fade show" role="alert">
+                <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Success:">
+                    <use xlink:href="#check-circle-fill"></use>
+                </svg>
+                <div>{{ message }}</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+
+        <div class="card px-4 mx-auto table-wrapper-scroll-y my-custom-scrollbar" style="width: 850px;">
+            <table class="table table-light table-bordered table-striped text-center my-4">
+                <thead>
+                    <tr class="table-dark">
+                        <th>Id</th>
+                        <th>Date début</th>
+                        <th>Date fin</th>
+                        <th>Type</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for demande_absence in demande_absences %}
+                        <tr>
+                            <td>{{ demande_absence.id }}</td>
+                            <td>{{ demande_absence.dateDebut ? demande_absence.dateDebut|date('d-m-Y') : '' }}</td>
+                            <td>{{ demande_absence.dateFin ? demande_absence.dateFin|date('d-m-Y') : '' }}</td>
+                            <td>{{ demande_absence.type }}</td>
+                            <td>
+                                <a class="btn btn-outline-info" href="{{ path('app_demande_absence_show_2', {'id': demande_absence.id}) }}">
+                                    <i class="bi bi-eye-fill"></i>
+                                </a>
+                                <a class="btn btn-outline-primary" href="{{ path('app_demande_absence_edit', {'id': demande_absence.id}) }}">
+                                    Modifier
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
+                                        <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+                                        <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5v11z"/>
+                                    </svg>
+                                </a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5">no records found</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

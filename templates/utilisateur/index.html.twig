@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin Board{% endblock %}
+
+{% block stylesheets %} 
+    <style>
+        body {
+            background: url('/img/back.jpg') center/cover no-repeat;
+        }
+        .my-custom-scrollbar {
+            height: 200px;
+            overflow-y: auto;
+        }
+        .table-wrapper-scroll-y {
+            display: block;
+        }
+        .alert-icon {
+            width: 16px;
+            height: 16px;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="Container">
+        <div class="shadow-lg p-3 mb-5 bg-body rounded text-center mt-5 mx-auto w-50">
+            <h2>Tous les Utilisateurs</h2>
+        </div>
+
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-primary d-flex align-items-center alert-dismissible fade show" role="alert">
+                <svg class="bi flex-shrink-0 me-2 alert-icon" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 
+                            7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 
+                            0 0 0-.01-1.05z"/>
+                </svg>
+                <div>{{ message }}</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+
+        <div class="mx-auto" style="width: 90rem;">
+            <div class="card px-4 pt-4 table-wrapper-scroll-y my-custom-scrollbar">
+                <table class="table table-light table-bordered table-striped text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">Id</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Nom</th>
+                            <th scope="col">Prénom</th>
+                            <th scope="col">Téléphone</th>
+                            <th scope="col">Poste</th>
+                            <th scope="col">Rôles</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table-group-divider">
+                    {% for utilisateur in utilisateurs %}
+                        <tr>
+                            <td>{{ utilisateur.id }}</td>
+                            <td>{{ utilisateur.email }}</td>
+                            <td>{{ utilisateur.nom }}</td>
+                            <td>{{ utilisateur.prenom }}</td>
+                            <td>{{ utilisateur.telephone }}</td>
+                            <td>{{ utilisateur.poste }}</td>
+                            <td>{{ utilisateur.roles|join(', ') }}</td>
+                            <td class="d-flex gap-2 justify-content-center">
+                                <a class="btn btn-outline-primary" href="{{ path('app_utilisateur_edit', {'id': utilisateur.id}) }}">
+                                    Modifier
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                {{ include('utilisateur/_delete_form.html.twig') }}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="8">Aucun utilisateur trouvé</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

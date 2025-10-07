@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in!{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        body{
+            background-image: url('/img/back.jpg');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="mt-5">
+        <section>
+            <div class="container pt-4">
+                <div class="row d-flex justify-content-center align-items-center">
+                    <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+                        {% if error %}
+                            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                        {% endif %}
+                        {% if app.user %}
+                            <div class="card bg-info text-center mb-3" style="width: 23rem; border-radius: 1rem; margin-left: 75px">
+                                <div class="card-header text-white"> Info </div>
+                                <div class="card-body text-white">
+                                    <h5 class="card-title">Vous êtes connecté(e) en tant que</h5>
+                                    <p class="card-text">{{ app.user.userIdentifier }}</p>
+                                    <a class="btn btn-secondary" href="{{ path('app_logout') }}" class="mb-2">Déconnexion</a>
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        <div class="card bg-dark text-white" style="border-radius: 1rem; height: 550px">
+                            <div class="card-body p-5 text-center">
+                                <div class="mb-md-5 mt-md-4 pb-5">
+                                    <form method="post">
+                                        
+                                        <h2 class="fw-bold mb-2 text-uppercase">Connexion</h2>
+                                        <p class="text-white-50 mb-5">Veuillez entrer votre login et mot de passe</p>
+
+                                        <div class="form-outline form-white mb-4">
+                                            <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control form-control-lg" autocomplete="email" required autofocus>
+                                            <label for="inputEmail" class="form-label">Login</label>
+                                        </div>
+
+                                        <div class="form-outline form-white mb-4">
+                                            <input type="password" name="_password" id="password" class="form-control form-control-lg" autocomplete="current-password" required>
+                                            <label class="form-label" for="inputPassword" >Mot de passe</label>                
+                                        </div>
+
+                                        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+                                        <button class="btn btn-outline-light btn-lg px-5" type="submit">
+                                            Connexion
+                                        </button>
+
+                                        {#
+                                            Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
+                                            See https://symfony.com/doc/current/security/remember_me.html
+
+                                            <div class="checkbox mb-3">
+                                                <label>
+                                                    <input type="checkbox" name="_remember_me"> Remember me
+                                                </label>
+                                            </div>
+                                        #}
+
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+{% endblock %}

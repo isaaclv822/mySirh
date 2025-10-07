@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Activité
+{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        body {
+            background-image: url('/img/back.jpg');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="shadow-lg p-3 mb-5 bg-body rounded text-center mt-5 mx-auto" style="width: 500px;">
+            <h2>Activité</h2>
+        </div>
+
+        <div class="card mx-auto table-wrapper-scroll-y my-custom-scrollbar" style="width: 1000px;">
+            <table class="table table-light table-bordered table-striped my-4">
+                <tbody class="table-info">
+                    <tr>
+                        <th>Tâche</th>
+                        <td>{{ activite.tache }}</td>
+                    </tr>
+                    <tr>
+                        <th>Commentaire</th>
+                        <td>{{ activite.commentaire }}</td>
+                    </tr>
+                    <tr>
+                        <th>Date début</th>
+                        <td>{{ activite.createdAt ? activite.createdAt|date('d-m-Y H:i:s') : '' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Dernière modification</th>
+                        <td>{{ activite.updateAt ? activite.updateAt|date('d-m-Y H:i:s') : '' }}</td>
+                    </tr>
+                    <tr>
+                        <th>État avancement</th>
+                        <td>{{ activite.etat }}</td>
+                    </tr>
+                    <tr>
+                        <th>Employé</th>
+                        <td>{{ activite.utilisateur.email }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

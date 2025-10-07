@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Mes Activités
+{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        body {
+            background-image: url('/img/back.jpg');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="shadow-lg p-3 mb-5 bg-body rounded text-center mt-5 mx-auto" style="width: 500px;">
+            <h2>Mes Activités</h2>
+        </div>
+
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success d-flex align-items-center alert-dismissible fade show" role="alert">
+                <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Success:">
+                    <use xlink:href="#check-circle-fill"></use>
+                </svg>
+                <div>{{ message }}</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+
+        <div class="container mt-4">
+            <div class="row">
+                {% for activite in activites %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card shadow-lg border-0 rounded-4 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary fw-bold">{{ activite.tache }}</h5>
+                                
+                                <p class="card-text">
+                                    <strong>Date début :</strong> {{ activite.createdAt ? activite.createdAt|date('d-m-Y H:i:s') : 'Non renseignée' }}
+                                </p>
+                                <p class="card-text">
+                                    <strong>Dernière modification :</strong> {{ activite.updateAt ? activite.updateAt|date('d-m-Y H:i:s') : 'Jamais modifiée' }}
+                                </p>
+                                <p class="card-text">
+                                    <strong>État :</strong> 
+                                    {% if activite.etat.id == 2 %}
+                                        <span class="badge bg-warning text-dark">En cours</span>
+                                    {% elseif activite.etat.id == 3 %}
+                                        <span class="badge bg-success">Terminé</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">{{ activite.etat }}</span>
+                                    {% endif %}
+                                </p>
+
+                                <div class="d-flex justify-content-between">
+                                    <a class="btn btn-outline-info" href="{{ path('app_activite_show_2', {'id': activite.id}) }}">
+                                        <i class="bi bi-eye-fill"></i> Voir
+                                    </a>
+                                    <a class="btn btn-outline-primary" href="{{ path('app_activite_edit', {'id': activite.id}) }}">
+                                        <i class="bi bi-pencil-square"></i> Modifier
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="col-12">
+                        <div class="alert alert-info text-center">Aucune activité trouvée.</div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

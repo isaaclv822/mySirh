@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block stylesheets %}
+<style>
+    body {
+        background: url('/img/back.jpg') center/cover no-repeat;
+    }
+    
+    @media (min-width: 1025px) {
+        .h-custom {
+            height: 50vh !important;
+        }
+    }
+    
+    .card-registration .select-input.form-control[readonly]:not([disabled]) {
+        font-size: 1rem;
+        line-height: 2.15;
+        padding: 0.75em;
+    }
+    
+    .bg-gray-500 {
+        background-color: #146C94;
+    }
+    
+    .card-registration-2 .bg-gray-500 {
+        border-radius: 15px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="Container">
+        <div class="shadow-lg p-3 mb-4 bg-body rounded text-center mt-4 mx-auto" style="width: 450px;">
+            <h2>Inscription</h2>
+        </div>
+
+        {{ form_start(registrationForm) }}
+        <section class="h-100 h-custom gradient-custom-2">
+            <div class="container py-2 h-100">
+                <div class="row d-flex justify-content-center align-items-center h-100">
+                    <div class="col-12">
+                        <div class="card card-registration card-registration-2" style="border-radius: 15px">
+                            <div class="card-body p-0">
+                                <div class="row g-0">
+                                    <div class="col-lg-6 p-5">
+                                        <h3 class="fw-normal mb-5">Informations Générales</h3>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-4">{{ form_row(registrationForm.nom) }}</div>
+                                            <div class="col-md-6 mb-4">{{ form_row(registrationForm.prenom) }}</div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-4">{{ form_row(registrationForm.telephone) }}</div>
+                                            <div class="col-md-6">{{ form_row(registrationForm.poste) }}</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-lg-6 bg-gray-500 text-white p-5">
+                                        <h3 class="fw-normal mb-5">Données Utilisateur</h3>
+                                        <div class="mb-4">{{ form_row(registrationForm.email) }}</div>
+                                        <div class="mb-4">{{ form_row(registrationForm.plainPassword) }}</div>
+                                        <div class="mb-4">{{ form_row(registrationForm.roles) }}</div>
+                                        {{ form_row(registrationForm.submit) }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {{ form_end(registrationForm) }}
+    </div>
+{% endblock %}

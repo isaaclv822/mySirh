@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Activité
+{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        body {
+            background-image: url('/img/back.jpg');
+            height: 100vh;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="shadow-lg p-3 mb-5 bg-body rounded text-center mt-5 mx-auto" style="width: 500px;">
+            <h2>Activité</h2>
+        </div>
+
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-primary d-flex align-items-center alert-dismissible fade show" role="alert">
+                <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Success:">
+                    <use xlink:href="#check-circle-fill"></use>
+                </svg>
+                <div>{{ message }}</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+        
+        <div class="card mx-auto shadow-lg p-4 border-0 rounded-4" style="max-width: 750px;">
+            <div class="card-body">
+                <h4 class="card-title text-center text-primary fw-bold">
+                    <i class="bi bi-list-task"></i> {{ activite.tache }}
+                </h4>
+                <hr>
+
+                <div class="row">
+                    <div class="col-6">
+                        <p><strong><i class="bi bi-calendar"></i> Date début :</strong> {{ activite.createdAt ? activite.createdAt|date('d-m-Y H:i:s') : 'Non renseignée' }}</p>
+                        <p><strong><i class="bi bi-check-circle"></i> État d’avancement :</strong> 
+                            {% if activite.etat.id == 2 %}
+                                <span class="badge bg-warning text-dark">En cours</span>
+                            {% elseif activite.etat.id == 3 %}
+                                <span class="badge bg-success">Terminé</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ activite.etat }}</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="col-6">
+                        <p><strong><i class="bi bi-clock-history"></i> Dernière modification :</strong> {{ activite.updateAt ? activite.updateAt|date('d-m-Y H:i:s') : 'Jamais modifiée' }}</p>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <strong><i class="bi bi-chat-left-text"></i> Commentaire :</strong>
+                    <div class="p-3 bg-light rounded border overflow-auto" style="max-height: 150px;">
+                        {{ activite.commentaire }}
+                    </div>
+                </div>
+
+                <div class="text-center mt-3">
+                    <a href="{{ path('app_activite_edit', {'id': activite.id}) }}" class="btn btn-outline-primary">
+                        <i class="bi bi-pencil-square"></i> Modifier
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

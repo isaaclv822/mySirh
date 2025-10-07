@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+  <div role="main" class="navbar navbar-dark bg-dark fixed" style="z-index: 1;">
+    <div class="container-fluid">
+      <a class="navbar-brand">Espace Employé</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+          
+      <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
+        <div class="offcanvas-header gap-3">
+          <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">Mon Menu</h5>
+
+          <a href="{{ path('app_utilisateur_index_user') }}" class="nav-link">
+            {% if app.user %}
+              <div class="nav-link disabled text-white">
+                <i class="bi bi-person-circle"></i>
+                {{ app.user.userIdentifier }}
+              </div>
+            {% endif %}
+          </a>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+
+        <div class="offcanvas-body">
+          <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="{{ path('app_checking')}}">Checking</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Activité
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{{ path('app_activite_new') }}">Nouvelle Activité</a></li>
+                <hr class="dropdown-divider">
+                <li><a class="dropdown-item" href="{{ path('app_activite_index_user') }}">Mes Activités</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="{{ path('app_checking_history')}}">Temps de Travail</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Absences/Congés
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{{ path('app_demande_absence_new') }}">Faire une Demande</a></li>
+                <hr class="dropdown-divider">
+                <li><a class="dropdown-item" href="{{ path('app_demande_absence_index_user') }}">Mes Demandes</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="{{ path('app_prestation_index') }}">Prestation</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" href="{{ path('app_logout') }}">Déconnexion</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+

@@ -1,0 +1,142 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}   
+<style>
+  .navbar{
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  }
+</style>
+{% endblock %} 
+
+{% block content %} 
+  <header class="py-5 bg-image-full" style="background-image: url('/img/back.jpg'); height: 400px; padding-bottom: 200px">
+    <div class="text-center" style="">
+      <img class="img-fluid rounded-circle mb-4" src="{{ asset('/img/logo.png') }}" width="400px" height="350px" />
+    </div>
+  </header>
+
+  <section class="py-5">
+    <div class="container my-5">
+      <div class="row justify-content-center text-center">
+        
+        <div class="col-lg-6">
+          <h2>Qu’est-ce qu’un SIRH ?</h2>
+          <p class="lead">
+            Un SIRH, ou système d’information des ressources humaines, est un 
+            logiciel qui permet aux entreprises de gérer tous les 
+            aspects de leur gestion des ressources humaines en un seul endroit.
+          </p>
+        </div>
+
+        <div class="col-lg-6">
+          <h2>MySIRH, un SIRH pour PME</h2>
+          <p class="lead">MySIRH est une plateforme SIRH qui répond aux besoins de votre PME. 
+            La Gestion des Ressources Humaines automatisée depuis votre ordinateur.
+          </p>
+          <p class="lead mb-0">Découvrez nos différents modules affiliés aux divers statuts d'utilisateur: Administrateur, Employé, Responsable.</p>
+        </div>
+      
+      </div>
+    </div>
+  </section>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4 mx-2">
+    <div class="col">
+      <div class="card h-100">
+        <img class="bd-placeholder-img card-img-top" width="100%" height="100%" src="{{ asset('/img/user.PNG') }}" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <title>IMAGE</title>
+          <rect width="100%" height="100%" fill="#868e96"></rect>
+        </img>
+        
+        <div class="card-body">
+          <h5 class="card-title text-center">Base de données du Personnel</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img class="bd-placeholder-img card-img-top" width="100%" height="100%" src="{{ asset('/img/time.PNG') }}" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <title>IMAGE</title>
+          <rect width="100%" height="100%" fill="#868e96"></rect>
+        </img>
+        
+        <div class="card-body">
+          <h5 class="card-title text-center">Système de Pointage des heures</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img class="bd-placeholder-img card-img-top" width="100%" height="100%" src="{{ asset('/img/activity.PNG') }}" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <title>IMAGE</title>
+          <rect width="100%" height="100%" fill="#868e96"></rect>
+        </img>
+        
+        <div class="card-body">
+          <h5 class="card-title text-center">Suivi des Activités du personnel</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4 mx-2 mt-2">
+    <div class="col">
+      <div class="card h-100">
+        <img class="bd-placeholder-img card-img-top" width="100%" height="100%" src="{{ asset('/img/absence.PNG') }}" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <title>IMAGE</title>
+          <rect width="100%" height="100%" fill="#868e96"></rect>
+        </img>
+        
+        <div class="card-body">
+          <h5 class="card-title text-center">Suivi des Absences/Congés</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img class="bd-placeholder-img card-img-top" width="100%" height="100%" src="{{ asset('/img/time2.PNG') }}" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <title>IMAGE</title>
+          <rect width="100%" height="100%" fill="#868e96"></rect>
+        </img>
+        
+        <div class="card-body">
+          <h5 class="card-title text-center">Suivi des Heures de travail</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card h-100">
+        <img class="bd-placeholder-img card-img-top" width="100%" height="100%" src="{{ asset('/img/presta.PNG') }}" role="img" aria-label="Placeholder: Image cap" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <title>IMAGE</title>
+          <rect width="100%" height="100%" fill="#868e96"></rect>
+        </img>
+        
+        <div class="card-body">
+          <h5 class="card-title text-center">Suivi des Activités de l'entreprise</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="py-5">
+    <div class="container my-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-6">
+          <h2>Engaging Background Images</h2>
+          <p class="lead">The background images used in this template are sourced from Unsplash and are open source and free to use.</p>
+          <p class="mb-0">I can't tell you how many people say they were turned off from science because of a science teacher that completely sucked out all the inspiration and enthusiasm they had for the course.</p>
+        </div>
+      </div>
+    </div>  
+  </section>
+
+  <footer class="py-5 bg-dark">
+    <div class="container"><p class="m-0 text-center text-white">Copyright &copy; MySIRH 2023</p></div>
+  </footer>
+{% endblock %}

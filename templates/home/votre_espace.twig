@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}  
+  <style>
+    .card-1 {
+      background-position: center;
+      background-size: 500px; 
+      width: 30rem; 
+      height: 12rem;      
+    }
+    .btn {
+      font-size: 40px;
+      font-family: Arial Black;
+      margin-top: 4rem;
+    }
+    .container {
+      margin-top: 3rem;
+      padding-left: 450px;
+    }
+    body{
+      background-image: url('https://cdn.pixabay.com/photo/2016/10/22/17/02/blue-1761175_1280.jpg');
+      height: 100vh;
+    }
+  </style>
+{% endblock %} 
+
+{% block content %} 
+
+  <div>
+    <nav class="navbar navbar-dark bg-dark fixed" style="z-index: 1;">
+      <div class="container-fluid">
+        <a class="navbar-brand mb-0 h1" href="{{ path('app_main') }}">MySIRH</a>
+        <a class="nav-link" style="color: white" href="{{ path('app_logout') }}">Déconnexion</a>
+      </div>  
+    </nav>
+    
+    <div class="container">
+      <div class="card-1 shadow-1-strong text-center rounded-3 border border-white" style="background-image: url('https://cdn.pixabay.com/photo/2016/04/20/07/30/camera-1340552_960_720.jpg');">
+        <div class="card-body text-white">
+          <a href="{{ path('app_activite_index_user')}}" class="btn btn-outline-light ">EMPLOYE</a>
+        </div>
+      </div>
+
+      <div class="card-1 shadow-1-strong text-center rounded-3 mt-4 border border-white" style="background-image: url('https://images.pexels.com/photos/7078666/pexels-photo-7078666.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');">
+        <div class="card-body text-white">
+          <a href="{{ path('app_activite_index')}}" class="btn btn-outline-light">RESPONSABLE</a>
+        </div>
+      </div>
+
+      <div class="card-1 shadow-1-strong text-center rounded-3 mt-4 border border-white" style="background-image: url('https://images.pexels.com/photos/60504/security-protection-anti-virus-software-60504.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');">
+        <div class="card-body text-white">
+          <a href="{{ path('app_utilisateur_index')}}" class="btn btn-outline-light">ADMINISTRATEUR</a>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

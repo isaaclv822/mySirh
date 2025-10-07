@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Show DemandeAbsence
+{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        body {
+            background-image: url('/img/back.jpg');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="shadow-lg p-3 mb-5 bg-body rounded text-center mt-5 mx-auto" style="width: 500px;">
+            <h2>Ma Demande</h2>
+        </div>
+
+        <div class="card mx-auto table-wrapper-scroll-y my-custom-scrollbar" style="width: 1000px;">
+            <table class="table table-light table-bordered table-striped my-4">
+                <tbody class="table-info">
+                    <tr>
+                        <th>Date début</th>
+                        <td>{{ demande_absence.dateDebut ? demande_absence.dateDebut|date('Y-m-d') : '' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Date fin</th>
+                        <td>{{ demande_absence.dateFin ? demande_absence.dateFin|date('Y-m-d') : '' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Commentaire</th>
+                        <td>{{ demande_absence.commentaire }}</td>
+                    </tr>
+                    <tr>
+                        <th>Réponse</th>
+                        <td>{{ demande_absence.reponse }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

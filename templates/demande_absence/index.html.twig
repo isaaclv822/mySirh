@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    DemandeAbsences index
+{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        body {
+            background-image: url('/img/back.jpg');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="shadow-lg p-3 mb-5 bg-body rounded text-center mt-5 mx-auto" style="width: 500px;">
+            <h2>Toutes les demandes</h2>
+        </div>
+
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-primary d-flex align-items-center alert-dismissible fade show" role="alert">
+                <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Success:">
+                    <use xlink:href="#check-circle-fill"></use>
+                </svg>
+                <div>{{ message }}</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+
+        <div class="card px-4 mx-auto">
+            <table class="table table-light table-bordered table-striped text-center mb-4 mt-4">
+                <thead>
+                    <tr class="table-dark">
+                        <th>Date début</th>
+                        <th>Date fin</th>
+                        <th>Type</th>
+                        <th>Employé</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for demande_absence in demande_absences %}
+                        <tr>
+                            <td>{{ demande_absence.dateDebut ? demande_absence.dateDebut|date('d-m-Y') : '' }}</td>
+                            <td>{{ demande_absence.dateFin ? demande_absence.dateFin|date('d-m-Y') : '' }}</td>
+                            <td>{{ demande_absence.type }}</td>
+                            <td>{{ demande_absence.utilisateur.email }}</td>
+                            <td>
+                                <div class="hstack gap-2">
+                                    <a class="btn btn-outline-info" href="{{ path('app_demande_absence_show', {'id': demande_absence.id}) }}" style="width: 115px;">
+                                        <i class="bi bi-eye-fill"></i>
+                                    </a>
+                                    <a class="btn btn-outline-primary" href="{{ path('app_demande_absence_answer', {'id': demande_absence.id}) }}">
+                                        Répondre
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chat-left-text-fill" viewBox="0 0 16 16">
+                                            <path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4.414a1 1 0 0 0-.707.293L.854 15.146A.5.5 0 0 1 0 14.793V2zm3.5 1a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1h-9zm0 2.5a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1h-9zm0 2.5a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1h-5z"/>
+                                        </svg>
+                                    </a>
+                                    {{ include('demande_absence/_delete_form.html.twig') }}
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6">no records found</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

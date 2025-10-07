@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Historique de Travail{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4 text-primary">
+        <i class="bi bi-clock-history"></i> Historique des Heures de Travail
+    </h1>
+
+    {% if checkings is empty %}
+        <div class="alert alert-warning text-center">
+            <i class="bi bi-exclamation-circle"></i> Aucune entrée enregistrée.
+        </div>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-hover shadow-sm rounded-3 overflow-hidden">
+                <thead class="table-dark text-white">
+                    <tr class="text-center">
+                        <th><i class="bi bi-calendar"></i> Date</th>
+                        <th><i class="bi bi-clock"></i> Heure d'Arrivée</th>
+                        <th><i class="bi bi-door-open"></i> Heure de Départ</th>
+                        <th><i class="bi bi-hourglass-split"></i> Durée</th>
+                    </tr>
+                </thead>
+                <tbody class="align-middle">
+                    {% for checking in checkings %}
+                        <tr class="text-center">
+                            <td class="fw-bold">{{ checking.getHeureArrivee|date('d/m/Y') }}</td>
+                            <td class="text-success">{{ checking.getHeureArrivee|date('H:i') }}</td>
+                            <td class="{% if checking.getHeureFin %}text-danger{% else %}text-muted{% endif %}">
+                                {{ checking.getHeureFin ? checking.getHeureFin|date('H:i') : '—' }}
+                            </td>
+                            <td>
+                                {% if checking.getHeureFin %}
+                                    <span class="badge bg-primary">{{ checking.getHeureTravailFormatted() }}</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">En cours...</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+        <a href="{{ path('app_checking') }}" class="btn btn-outline-primary btn-lg">
+            <i class="bi bi-arrow-left"></i> Retour
+        </a>
+    </div>
+</div>
+{% endblock %}

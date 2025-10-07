@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Historique de Travail - Tous les Employés{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        body {
+            background-image: url('/img/back.jpg');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .en-cours {
+            background-color: rgba(255, 193, 7, 0.3); /* Jaune pâle */
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="shadow-lg p-3 mb-5 bg-body rounded text-center mt-5 mx-auto" style="width: 500px;">
+        <h2>Temps de Travail du Personnel</h2>
+    </div>
+
+    <div style="margin: auto; width: 75rem;">
+        <div class="card px-4 table-wrapper-scroll-y my-custom-scrollbar">
+            <table class="table table-light table-bordered table-striped text-center mt-4">
+                <thead>
+                    <tr class="table-dark">
+                        <th>Employé</th>
+                        <th>Heure Arrivée</th>
+                        <th>Heure Fin</th>
+                        <th>Durée</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for checking in checkings %}
+                    <tr class="{% if not checking.heureFin %}en-cours{% endif %}">
+                        <td>
+                            {% if checking.utilisateur %}
+                                {{ checking.utilisateur.email }}
+                            {% else %}
+                                <span class="text-muted">Non attribué</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ checking.heureArrivee ? checking.heureArrivee|date('H:i d-m-Y') : '' }}</td>
+                        <td>
+                            {% if checking.heureFin %}
+                                {{ checking.heureFin|date('H:i d-m-Y') }}
+                            {% else %}
+                                <span class="badge bg-warning text-dark">En cours...</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if checking.heureFin %}
+                                <span class="badge bg-primary">
+                                    {{ checking.getHeureTravailFormatted() }}
+                                </span>
+                            {% else %}
+                                <span class="text-muted">N/A</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center">
+                            <i class="bi bi-exclamation-circle"></i> Aucun enregistrement trouvé.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

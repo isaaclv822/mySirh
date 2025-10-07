@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Nouvelle Activité
+{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        body {
+            background-image: url('/img/back.jpg');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="card p-3 mb-5 text-center mt-5 mx-auto" style="width: 500px;">
+            <h2>Nouvelle Activité</h2>
+        </div>
+
+        <div class="card text-center mx-auto" style="width: 50rem;">
+            <div class="card-body">
+                {{ form_start(form) }}
+
+                <div class="form-group">
+                    {{ form_row(form.tache, {'attr': {'class': 'form-control'}}) }}
+                </div>
+                <div class="form-group mt-4">
+                    {{ form_row(form.commentaire, {'attr': {'class': 'form-control'}}) }}
+                </div>
+                <div class="form-group mt-4">
+                    {{ form_row(form.etat, {'attr': {'class': 'form-select'}, 'label': 'État d\'avancement'}) }}
+                </div>
+                <button class="btn {{ button_color|default('btn-outline-primary') }} mt-3">
+                    {{ button_label|default('Soumettre') }}
+                </button>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

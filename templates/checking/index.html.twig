@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pointage{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .btn-lg {
+            width: 200px;
+            height: 60px;
+            font-size: 1.5rem;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+
+        .btn-lg:hover {
+            transform: scale(1.1);
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="container text-center">
+    <h1 class="mt-5">Pointage de Travail</h1>
+    <p class="text-muted">Cliquez sur le bouton correspondant pour marquer votre arrivée ou départ.</p>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-primary d-flex align-items-center alert-dismissible fade show" role="alert">
+            <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Success:">
+                <use xlink:href="#check-circle-fill"></use>
+            </svg>
+            <div>{{ message }}</div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+
+    <div class="mt-4">
+        <button class="btn btn-success btn-lg shadow-lg" onclick="checkIn()">✅ Check-in</button>
+        <button class="btn btn-danger btn-lg shadow-lg" onclick="checkOut()">⏳ Check-out</button>
+    </div>
+
+    <div class="mt-5">
+        <a href="{{ path('app_checking_history') }}" class="btn btn-primary">📜 Voir l'historique</a>
+    </div>
+</div>
+
+<script>
+    function checkIn() {
+    fetch("{{ path('app_check_in') }}", { method: "POST" })
+        .then(response => response.text()) // Lire la réponse
+        .then(() => window.location.href = "{{ path('app_checking') }}"); // Rediriger
+    }
+
+    function checkOut() {
+        fetch("{{ path('app_check_out') }}", { method: "POST" })
+            .then(response => response.text()) // Lire la réponse
+            .then(() => window.location.href = "{{ path('app_checking') }}"); // Rediriger
+    }
+</script>
+
+{% endblock %}

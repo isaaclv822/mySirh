@@ -1,0 +1,89 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Prestation{% endblock %}
+
+{% block stylesheets %}
+<style>
+    @media (min-width: 1025px) {
+        .h-custom {
+            height: 50vh !important;
+        }
+    }
+    .card-registration .select-input.form-control[readonly]:not([disabled]) {
+        font-size: 1rem;
+        line-height: 2.15;
+        padding-left: 0.75em;
+        padding-right: 0.75em;
+    }
+    .card-registration .select-arrow {
+        top: 5px;
+    }
+    .bg-gray-500 {
+        background-color: #526D82;
+    }
+    @media (min-width: 992px) {
+        .card-registration-2 .bg-gray-500 {
+            border-top-right-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+    }
+    @media (max-width: 991px) {
+        .card-registration-2 .bg-gray-500 {
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+    }
+    body {
+        background-image: url('/img/back.jpg');
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="shadow-lg p-3 mb-5 bg-body rounded text-center mt-5 mx-auto" style="width: 500px;">
+        <h2>Prestation</h2>
+    </div>
+
+    <section class="h-100 h-custom gradient-custom-2 pb-2">
+        <div class="container py-2 h-100">
+            <div class="row d-flex justify-content-center align-items-center h-100">
+                <div class="col-12">
+                    <div class="card card-registration-2" style="border-radius: 15px;">
+                        <div class="card-body p-0">
+                            <div class="row g-0">
+                                <!-- Informations Client -->
+                                <div class="col-lg-6">
+                                    <div class="p-5">
+                                        <h3 class="fw-normal mb-5">Informations Client</h3>
+                                        <div class="mb-4 p-1 bg-opacity-10 border border-info rounded">Id: {{ prestation.id }}</div>
+                                        <div class="mb-4 p-1 bg-opacity-10 border border-info rounded">Prénom: {{ prestation.prenomClient }}</div>
+                                        <div class="mb-4 p-1 bg-opacity-10 border border-info rounded">Nom: {{ prestation.nomClient }}</div>
+                                        <div class="mb-4 p-1 bg-opacity-10 border border-info rounded">Email: {{ prestation.emailClient }}</div>
+                                        <div class="mb-4 p-1 bg-opacity-10 border border-info rounded">Téléphone: {{ prestation.telephoneClient }}</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Informations Prestation -->
+                                <div class="col-lg-6 bg-gray-500 text-white">
+                                    <div class="p-5">
+                                        <h3 class="fw-normal mb-5">Informations Prestation</h3>
+                                        <div class="mb-4 p-1 bg-light bg-opacity-10 border border-light rounded">Date prestation: {{ prestation.datePrestation ? prestation.datePrestation|date('d-m-Y') : '' }}</div>
+                                        <div class="mb-4 p-1 bg-light bg-opacity-10 border border-light rounded">Type: {{ prestation.type }}</div>
+                                        <div class="mb-4 p-1 bg-light bg-opacity-10 border border-light rounded">Description: {{ prestation.description }}</div>
+                                        <div class="mb-4 p-1 bg-light bg-opacity-10 border border-light rounded">Coût prestation: {{ prestation.coutPrestation }}</div>
+                                        <div class="mb-4 p-1 bg-light bg-opacity-10 border border-light rounded">Livraison: {{ prestation.livraison }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

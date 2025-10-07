@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+  <style>
+    .navbar{
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    }
+  </style>
+{% endblock %}
+
+{% block body %}
+  <nav class="navbar navbar-expand-lg bg-body-tertiary fixed">
+    <div class="container-fluid">
+      <a class="navbar-brand">Admin Board</a> 
+      <button class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="{{ path('app_utilisateur_index') }}">Utilisateurs</a>
+          </li>
+          
+          <li class="nav-item">
+            <a class="nav-link" href="{{ path('app_register') }}">Nouvel utilisateur</a>
+          </li>
+
+          <li class="nav-item d-flex" style="margin-left: 800px">
+
+            {% if app.user %}
+            <div class="nav-link disabled text-dark">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-person-fill" viewBox="0 0 16 16">
+                <path d="M12 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm-1 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm-3 4c2.623 0 4.146.826 5 1.755V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-1.245C3.854 11.825 5.377 11 8 11z"/>
+              </svg>
+                {{ app.user.userIdentifier }}
+            </div>
+            {% endif %}
+
+            <div class="vr"></div>
+            <a class="nav-link" href="{{ path('app_logout') }}">Déconnexion</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+{% endblock %}

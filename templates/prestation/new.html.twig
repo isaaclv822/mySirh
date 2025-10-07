@@ -1,0 +1,112 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+<style>
+    @media (min-width: 1025px) {
+        .h-custom {
+            height: 50vh !important;
+        }
+    }
+    
+    .card-registration .select-input.form-control[readonly]:not([disabled]) {
+        font-size: 1rem;
+        line-height: 2.15;
+        padding-left: 0.75em;
+        padding-right: 0.75em;
+    }
+    
+    .card-registration .select-arrow {
+        top: 5px;
+    }
+    
+    .bg-gray-500 {
+        background-color: #BF9742;
+    }
+    
+    @media (min-width: 992px) {
+        .card-registration-2 .bg-gray-500 {
+            border-top-right-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+    }
+    
+    @media (max-width: 991px) {
+        .card-registration-2 .bg-gray-500 {
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+    }
+    
+    body {
+        background-image: url('/img/back.jpg');
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="shadow-lg p-3 mb-5 bg-body rounded text-center mt-5 mx-auto" style="width: 500px;">
+            <h2>Nouvelle Prestation</h2>
+        </div>
+
+        {% for message in app.flashes('success') %}
+            <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                <symbol id="check-circle-fill" viewBox="0 0 16 16">
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"></path>
+                </symbol>
+            </svg>
+            <div class="alert alert-success d-flex align-items-center alert-dismissible fade show" role="alert">
+                <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Success:">
+                    <use xlink:href="#check-circle-fill"></use>
+                </svg>
+                <div>{{ message }}</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+
+        {{ form_start(form) }}
+            <section class="h-100 h-custom gradient-custom-2 pb-2">
+                <div class="container py-2 h-100">
+                    <div class="row d-flex justify-content-center align-items-center h-100">
+                        <div class="col-12">
+                            <div class="card card-registration-2" style="border-radius: 15px;">
+                                <div class="card-body p-0">
+                                    <div class="row g-0">
+                                        <div class="col-lg-6">
+                                            <div class="p-5">
+                                                <h3 class="fw-normal mb-5">Informations du client</h3>
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-4 pb-2">{{ form_row(form.nom_client, {'attr': {'class': 'form-control'} }) }}</div>
+                                                    <div class="col-md-6 mb-4 pb-2">{{ form_row(form.prenom_client, {'attr': {'class': 'form-control'} }) }}</div>
+                                                </div>
+                                                <div class="mb-4 pb-2">{{ form_row(form.email_client, {'attr': {'class': 'form-control'} }) }}</div>
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-4 pb-2">{{ form_row(form.telephone_client, {'attr': {'class': 'form-control'} }) }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-lg-6 bg-gray-500 text-white">
+                                            <div class="p-5">
+                                                <h3 class="fw-normal mb-5">Informations Prestation</h3>
+                                                <div class="mb-4 pb-2">{{ form_row(form.date_prestation, {'attr': {'class': 'form-control'} }) }}</div>
+                                                <div class="mb-4 pb-2">{{ form_row(form.type, {'attr': {'class': 'form-control'} }) }}</div>
+                                                <div class="mb-4 pb-2">{{ form_row(form.description, {'attr': {'class': 'form-control'} }) }}</div>
+                                                <div class="mb-4 pb-2">{{ form_row(form.cout_prestation, {'attr': {'class': 'form-control'} }) }}</div>
+                                                <div class="mb-4 pb-2">{{ form_row(form.livraison, {'attr': {'class': 'form-control'} }) }}</div>
+                                                <button class="btn {{ button_color|default('btn-primary') }} mt-3" style="width: 200px;">{{ button_label|default('Soumettre') }}</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
